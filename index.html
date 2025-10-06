@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>IRB Amendment & Renewal Search - Mockup</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="protocol-header" aria-label="Protocol Header">
+      <div class="protocol-meta">
+        <div class="protocol-title">
+          <span class="label">Protocol</span>
+          <a href="#" class="protocol-id" aria-label="View protocol 2510000010" rel="noopener">2510000010</a>
+        </div>
+        <span class="status-badge status-approved" title="Protocol status">Active</span>
+      </div>
+      <div class="header-actions">
+        <button id="openSearchButton" class="btn btn-primary" aria-haspopup="dialog" aria-controls="amendRenewModal">
+          <span class="btn-icon" aria-hidden="true">🔎</span>
+          Amendment & Renewal Search
+        </button>
+      </div>
+    </header>
+
+    <!-- Overlay + Modal -->
+    <div id="modalOverlay" class="overlay hidden" aria-hidden="true"></div>
+    <div
+      id="amendRenewModal"
+      class="modal hidden"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="modalTitle"
+      aria-describedby="helpText"
+      tabindex="-1"
+    >
+      <div class="modal-header">
+        <h2 id="modalTitle">List of Amendments & Renewals</h2>
+        <div class="modal-header-actions">
+          <button id="helpButton" class="icon-button" aria-expanded="false" aria-controls="helpText" aria-label="Show help for this dialog">❓</button>
+          <button id="closeModalButton" class="icon-button" aria-label="Close dialog">✕</button>
+        </div>
+      </div>
+
+      <p id="helpText" class="help-text visually-hidden">
+        Search amendments and renewals related to this protocol. You can search by summary or by reviewer letter comments, and expand a record to view the corresponding details.
+      </p>
+
+      <section class="controls" aria-label="Search Controls">
+        <fieldset class="search-by">
+          <legend>Search By:</legend>
+          <label class="radio">
+            <input type="radio" name="searchBy" value="summary" checked />
+            <span>Summary</span>
+          </label>
+          <label class="radio">
+            <input type="radio" name="searchBy" value="comments" />
+            <span>Letter Comments</span>
+          </label>
+        </fieldset>
+
+        <div class="search-input" role="search">
+          <span class="search-icon" aria-hidden="true">🔍</span>
+          <input
+            id="searchField"
+            type="text"
+            placeholder="Search by Amendment or Renewal Summary"
+            aria-label="Search"
+            autocomplete="off"
+          />
+          <button id="clearSearchButton" class="clear-button" aria-label="Clear search" hidden>✕</button>
+        </div>
+      </section>
+
+      <section class="results" aria-label="Search Results">
+        <div id="loadingSpinner" class="spinner hidden" role="status" aria-live="polite" aria-busy="true">
+          <span class="spinner-dot" aria-hidden="true"></span>
+          <span>Loading…</span>
+        </div>
+        <div id="resultsMeta" class="results-meta" aria-live="polite"></div>
+        <ul id="resultsList" class="results-list" role="list"></ul>
+        <div id="emptyState" class="empty-state hidden" role="status">No results found.</div>
+        <div id="errorState" class="error-state hidden" role="alert">
+          Something went wrong. <button id="retryButton" class="btn btn-link">Retry</button>
+        </div>
+      </section>
+
+      <!-- Focus guards for trapping -->
+      <div id="focusGuardEnd" tabindex="0"></div>
+    </div>
+
+    <!-- Screen Reader Announcer -->
+    <div id="srAnnouncer" class="visually-hidden" aria-live="polite"></div>
+
+    <script src="app.js" defer></script>
+  </body>
+</html>
